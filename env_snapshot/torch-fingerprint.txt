@@ -1,0 +1,1 @@
+torch 2.11.0+cu128 | cuda runtime 12.8 | cudnn 91900 | device NVIDIA A100-SXM4-80GB

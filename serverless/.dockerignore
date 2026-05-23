@@ -1,0 +1,39 @@
+# Keep the image lean.
+.git/
+.gitignore
+.github/
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Trainer is not needed for inference workers
+packages/ltx-trainer/
+
+# Local snapshot and outputs — never in the image
+env_snapshot/
+env_snapshot.tar.gz
+models/
+ltx2-models/
+*.safetensors
+*.gguf
+*.pt
+*.bin
+*.mp4
+*.mov
+*.webm
+*.zip
+out_*
+test_*
+
+# Docs that aren't needed at runtime
+*.md
+!serverless/README.md
+!README.md
+docs/

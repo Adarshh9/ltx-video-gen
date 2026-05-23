@@ -1,0 +1,21 @@
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/utils/blocks.py b/packages/ltx-pipelines/src/ltx_pipelines/utils/blocks.py
+index 66c9c7b..a3aaf17 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/utils/blocks.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/utils/blocks.py
+@@ -66,7 +66,6 @@ from ltx_core.text_encoders.gemma.embeddings_processor import EmbeddingsProcesso
+ from ltx_core.tools import AudioLatentTools, LatentTools, VideoLatentTools
+ from ltx_core.types import Audio, AudioLatentShape, LatentState, VideoLatentShape, VideoPixelShape
+ from ltx_core.utils import find_matching_file
+-from ltx_pipelines.multigpu.delegating_builder import DelegatingBuilder
+ from ltx_pipelines.utils.gpu_model import gpu_model
+ from ltx_pipelines.utils.helpers import (
+     cleanup_memory,
+@@ -172,7 +171,7 @@ class DiffusionStage:
+         registry: Registry | None = None,
+         torch_compile: bool = False,
+         offload_mode: OffloadMode = OffloadMode.NONE,
+-        transformer_builder: ModelBuilderProtocol[LTXModel] | DelegatingBuilder[LTXModel] | None = None,
++        transformer_builder: ModelBuilderProtocol[LTXModel] | None = None,
+     ) -> None:
+         self._dtype = dtype
+         self._device = device

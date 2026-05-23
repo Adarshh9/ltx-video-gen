@@ -1,0 +1,16 @@
+# Pinned to versions verified working on RunPod A100 80GB (2026-05-23).
+# torch / torchvision come from the base image (cu124). Do not re-install them
+# here — pip would resolve to a different CUDA build.
+torchaudio
+transformers==4.57.6
+accelerate==1.12.0
+safetensors
+huggingface_hub>=0.26,<0.30
+sentencepiece
+pillow
+av
+imageio-ffmpeg
+numpy
+diffusers
+einops
+runpod>=1.7.0

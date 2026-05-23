@@ -1,0 +1,25 @@
+# Models at /workspace/ltx2-models
+-rw-rw-rw- 1 root root  43G May 23 09:37 /workspace/ltx2-models/ltx-2.3-22b-dev.safetensors
+-rw-rw-rw- 1 root root  43G May 23 10:07 /workspace/ltx2-models/ltx-2.3-22b-distilled-1.1.safetensors
+-rw-rw-rw- 1 root root 7.1G May 23 09:38 /workspace/ltx2-models/ltx-2.3-22b-distilled-lora-384-1.1.safetensors
+-rw-rw-rw- 1 root root 950M May 23 09:38 /workspace/ltx2-models/ltx-2.3-spatial-upscaler-x2-1.1.safetensors
+
+# Gemma encoder
+total 23G
+-rw-rw-rw- 1 root root  23K May 23 09:39 README.md
+-rw-rw-rw- 1 root root   35 May 23 09:44 added_tokens.json
+-rw-rw-rw- 1 root root 1.6K May 23 09:44 chat_template.json
+-rw-rw-rw- 1 root root 1.6K May 23 09:44 config.json
+-rw-rw-rw- 1 root root  173 May 23 09:44 generation_config.json
+-rw-rw-rw- 1 root root 4.7G May 23 09:46 model-00001-of-00005.safetensors
+-rw-rw-rw- 1 root root 4.6G May 23 09:46 model-00002-of-00005.safetensors
+-rw-rw-rw- 1 root root 4.6G May 23 09:46 model-00003-of-00005.safetensors
+-rw-rw-rw- 1 root root 4.6G May 23 09:46 model-00004-of-00005.safetensors
+-rw-rw-rw- 1 root root 4.3G May 23 09:46 model-00005-of-00005.safetensors
+-rw-rw-rw- 1 root root 107K May 23 09:44 model.safetensors.index.json
+-rw-rw-rw- 1 root root  570 May 23 09:44 preprocessor_config.json
+-rw-rw-rw- 1 root root   70 May 23 09:44 processor_config.json
+-rw-rw-rw- 1 root root  662 May 23 09:44 special_tokens_map.json
+-rw-rw-rw- 1 root root  32M May 23 09:44 tokenizer.json
+-rw-rw-rw- 1 root root 4.5M May 23 09:44 tokenizer.model
+-rw-rw-rw- 1 root root 1.2M May 23 09:44 tokenizer_config.json
