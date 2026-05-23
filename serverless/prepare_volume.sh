@@ -15,13 +15,23 @@
 
 set -euo pipefail
 
-VOLUME_ROOT="${VOLUME_ROOT:-/runpod-volume}"
-MODELS_DIR="${MODELS_DIR:-${VOLUME_ROOT}/ltx2-models}"
-
-if [[ ! -d "$VOLUME_ROOT" ]]; then
-    echo "ERROR: $VOLUME_ROOT not mounted. Attach a Network Volume to this pod."
+# Auto-detect the Network Volume mount point:
+#   - On a regular RunPod Pod, the volume mounts at /workspace
+#   - On a RunPod Serverless worker, the volume mounts at /runpod-volume
+# Override either with VOLUME_ROOT=... or MODELS_DIR=...
+if [[ -n "${VOLUME_ROOT:-}" ]]; then
+    :   # user-specified, trust it
+elif [[ -d /runpod-volume ]]; then
+    VOLUME_ROOT=/runpod-volume
+elif [[ -d /workspace ]]; then
+    VOLUME_ROOT=/workspace
+else
+    echo "ERROR: no Network Volume mount found (looked for /runpod-volume and /workspace)."
+    echo "       Attach a Network Volume to this pod, or pass VOLUME_ROOT=/path explicitly."
     exit 1
 fi
+MODELS_DIR="${MODELS_DIR:-${VOLUME_ROOT}/ltx2-models}"
+echo "[prepare_volume] VOLUME_ROOT=$VOLUME_ROOT"
 
 if [[ -z "${HF_TOKEN:-}" ]]; then
     echo "ERROR: Set HF_TOKEN (read scope) in your shell env. Gemma is gated."
